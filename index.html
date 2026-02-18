@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mars Rover Command Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="card hero">
+        <p class="eyebrow">AUTONOMOUS ROBOTICS CONTROL SUITE</p>
+        <h1>Mars Rover Command Lab</h1>
+        <p>
+          Recruiter-ready rover operations console with autonomous route planning, command queue execution,
+          hazard-triggered safe mode, and live telemetry visualization.
+        </p>
+      </header>
+
+      <section class="layout">
+        <aside class="card controls">
+          <h2>Mission Setup</h2>
+
+          <label>Rows<input id="rows" type="number" min="8" max="60" value="24" /></label>
+          <label>Cols<input id="cols" type="number" min="8" max="80" value="36" /></label>
+          <label>Terrain Seed<input id="seed" type="number" value="11" /></label>
+
+          <div class="actions">
+            <button id="regen-btn" class="primary">Regenerate Terrain</button>
+            <button id="set-goal-btn">Set Goal by Click</button>
+            <button id="plan-btn">Plan A* Route</button>
+          </div>
+
+          <h3>Execution</h3>
+          <div class="actions">
+            <button id="step-btn">Step Once</button>
+            <button id="run-btn">Run Queue</button>
+            <button id="stop-btn">Stop</button>
+            <button id="clear-queue-btn">Clear Queue</button>
+            <button id="recover-btn">Recover SAFE_MODE</button>
+          </div>
+
+          <h3>Manual Drive</h3>
+          <div class="actions">
+            <button id="left-btn">Turn Left</button>
+            <button id="forward-btn">Move Forward</button>
+            <button id="right-btn">Turn Right</button>
+          </div>
+
+          <div id="status" class="status"></div>
+        </aside>
+
+        <main class="stack">
+          <section class="card">
+            <h2>Terrain and Rover</h2>
+            <canvas id="map" width="900" height="520"></canvas>
+          </section>
+
+          <section class="card">
+            <h2>Mission State</h2>
+            <div id="summary" class="summary"></div>
+          </section>
+
+          <section class="card two-col">
+            <div>
+              <h2>Telemetry</h2>
+              <canvas id="telemetry" width="540" height="220"></canvas>
+            </div>
+            <div>
+              <h2>Command Queue</h2>
+              <ul id="queue" class="list"></ul>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Mission Log</h2>
+            <ul id="log" class="list"></ul>
+          </section>
+        </main>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
